@@ -1,0 +1,30 @@
+# Netlify build settings for the SOP / user manual.
+#
+# This directory is a self-contained static site — index.html, no build step.
+# You can deploy it two ways:
+#
+#   1. Drag-and-drop  — zip or upload this docs/manual folder at
+#      https://app.netlify.com/drop  (fastest, no config needed).
+#
+#   2. Connect this Git repo — in the Netlify UI pick this repository, then
+#      set the Base directory to  docs/manual  and leave Build command empty.
+#      This file (netlify.toml) at the base directory tells Netlify which
+#      folder to publish (".") and adds security headers.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options       = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy       = "strict-origin-when-cross-origin"
+    Permissions-Policy    = "camera=(), microphone=(), geolocation=()"
+    # Allow Google Fonts (used by index.html); everything else same-origin.
+    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

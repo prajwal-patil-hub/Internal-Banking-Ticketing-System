@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUCCESS Bank — Internal Ticketing · SOP & User Manual</title>
+  <meta name="description" content="Standard operating procedure and end-user manual for the Internal Banking Ticketing System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper:       #FBF8F1;
+      --paper-2:     #F5F0E6;
+      --paper-edge:  #EBE3D2;
+      --ink-900:     #2A211B;
+      --ink-700:     #3D332A;
+      --ink-500:     #6E614C;
+      --ink-300:     #9C8E76;
+      --brand-600:   #1F3A2E;
+      --brand-500:   #365033;
+      --brand-100:   #D6DED1;
+      --brass-500:   #8E7042;
+      --brass-400:   #A88959;
+      --brass-50:    #F5EFE2;
+      --oxblood:     #7B2D26;
+      --radius:      6px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper:       #1A1612;
+        --paper-2:     #221C16;
+        --paper-edge:  #2F271F;
+        --ink-900:     #F5F2EC;
+        --ink-700:     #E8E1D2;
+        --ink-500:     #C8B998;
+        --ink-300:     #9C8E76;
+        --brand-600:   #D6DED1;
+        --brand-500:   #A9B8A1;
+        --brand-100:   #10211A;
+        --brass-500:   #BA9D58;
+        --brass-400:   #A88959;
+        --brass-50:    #2F271F;
+      }
+    }
+    :root[data-theme="dark"] {
+      --paper:       #1A1612;
+      --paper-2:     #221C16;
+      --paper-edge:  #2F271F;
+      --ink-900:     #F5F2EC;
+      --ink-700:     #E8E1D2;
+      --ink-500:     #C8B998;
+      --ink-300:     #9C8E76;
+      --brand-600:   #D6DED1;
+      --brand-500:   #A9B8A1;
+      --brand-100:   #10211A;
+      --brass-500:   #BA9D58;
+      --brass-400:   #A88959;
+      --brass-50:    #2F271F;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink-700);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 32px 24px;
+      border-right: 1px solid var(--paper-edge);
+      background: var(--paper-2);
+    }
+    main {
+      padding: 48px 56px 120px;
+      max-width: 860px;
+    }
+
+    /* Nav */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: var(--radius);
+      background: var(--brand-600);
+      color: var(--paper);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px; font-weight: 700;
+    }
+    .brand-name {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 600;
+      color: var(--ink-900);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-500);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+    nav li {
+      counter-increment: s;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    nav li.section-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-300);
+      margin-top: 20px;
+      margin-bottom: 8px;
+      padding: 0 10px;
+    }
+    nav a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: var(--radius);
+      color: var(--ink-700);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    nav a::before { content: counter(s) "."; color: var(--ink-300); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    nav li.section-label + li a::before { counter-reset: s 1; }
+    nav a:hover {
+      background: var(--paper-edge);
+      color: var(--ink-900);
+      border-left-color: var(--brass-400);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--ink-900);
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 40px; line-height: 1.15; margin: 0 0 8px; font-weight: 700; }
+    h2 { font-size: 28px; line-height: 1.25; margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--paper-edge); font-weight: 600; }
+    h2:first-of-type { border-top: 0; padding-top: 0; }
+    h3 { font-size: 20px; margin: 32px 0 10px; font-weight: 600; }
+    h4 { font-size: 15px; margin: 20px 0 6px; font-weight: 600; font-family: 'Inter', sans-serif; }
+    p { margin: 0 0 14px; color: var(--ink-700); }
+    strong { color: var(--ink-900); font-weight: 600; }
+    a { color: var(--brass-500); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--brass-400); }
+
+    code, kbd, pre {
+      font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+      font-size: 13px;
+    }
+    code {
+      background: var(--paper-edge);
+      color: var(--ink-900);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    kbd {
+      background: var(--paper-edge);
+      border: 1px solid var(--ink-300);
+      border-bottom-width: 2px;
+      color: var(--ink-900);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    pre {
+      background: var(--brand-600);
+      color: var(--paper);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    /* Lead */
+    .lead {
+      font-size: 17px;
+      color: var(--ink-500);
+      font-family: 'Source Serif 4', Georgia, serif;
+      margin: 10px 0 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+    .meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-500);
+      letter-spacing: 0.02em;
+      margin-bottom: 36px;
+    }
+    .meta-row strong { color: var(--ink-900); font-weight: 500; }
+
+    /* Cards */
+    .card {
+      background: var(--paper-2);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .card.callout-brass {
+      border-left: 3px solid var(--brass-400);
+      background: var(--brass-50);
+    }
+    .card.callout-brand {
+      border-left: 3px solid var(--brand-500);
+      background: var(--brand-100);
+    }
+    .card.callout-danger {
+      border-left: 3px solid var(--oxblood);
+      background: rgba(123, 45, 38, 0.06);
+    }
+    .card h4 { margin-top: 0; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--paper-edge);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--ink-500);
+      border-bottom-color: var(--ink-300);
+    }
+    tbody tr:hover { background: var(--paper-2); }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .pill.brand { background: var(--brand-100); color: var(--brand-600); }
+    .pill.brass { background: var(--brass-50); color: var(--brass-500); }
+    .pill.danger { background: rgba(123, 45, 38, 0.1); color: var(--oxblood); }
+    .pill.neutral { background: var(--paper-edge); color: var(--ink-700); }
+
+    /* Lists */
+    ul, ol { padding-left: 22px; margin: 10px 0 14px; }
+    li { margin-bottom: 6px; }
+
+    /* Step list */
+    .steps {
+      list-style: none;
+      padding: 0;
+      counter-reset: step;
+    }
+    .steps > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 18px;
+    }
+    .steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 26px; height: 26px;
+      background: var(--brand-600);
+      color: var(--paper);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px; right: 20px;
+      background: var(--paper-2);
+      border: 1px solid var(--paper-edge);
+      color: var(--ink-700);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      z-index: 50;
+      letter-spacing: 0.04em;
+    }
+    .theme-toggle:hover { border-color: var(--brass-400); color: var(--ink-900); }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--paper-edge); }
+      main { padding: 32px 20px 80px; }
+      h1 { font-size: 30px; }
+      h2 { font-size: 22px; }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-edge);
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Theme</button>
+
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">Success Bank</div>
+          <div class="brand-sub">Internal Ticketing</div>
+        </div>
+      </div>
+
+      <nav>
+        <ol>
+          <li class="section-label">Orientation</li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#roles">Roles &amp; access</a></li>
+          <li><a href="#getting-started">Getting started</a></li>
+
+          <li class="section-label">Daily use</li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#comments">Comments &amp; notes</a></li>
+          <li><a href="#sla">SLA Monitor</a></li>
+          <li><a href="#escalations">Escalations</a></li>
+          <li><a href="#ai">AI Assistant</a></li>
+          <li><a href="#audit">Audit log</a></li>
+
+          <li class="section-label">Admin &amp; ops</li>
+          <li><a href="#admin-users">Users &amp; roles</a></li>
+          <li><a href="#admin-branches">Branches</a></li>
+          <li><a href="#admin-seed">Demo data</a></li>
+          <li><a href="#admin-ai">AI provider</a></li>
+
+          <li class="section-label">Standard workflows</li>
+          <li><a href="#sop-create">Ticket lifecycle</a></li>
+          <li><a href="#sop-sla">SLA pause / resume</a></li>
+          <li><a href="#sop-escalate">Escalation flow</a></li>
+          <li><a href="#sop-reopen">Reopening a ticket</a></li>
+
+          <li class="section-label">Reference</li>
+          <li><a href="#security">Security &amp; compliance</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main>
+      <h1>Standard Operating Procedure &amp; User Manual</h1>
+      <p class="lead">An AI-native internal ticketing platform for SUCCESS Bank — how to use it, how to run it, and how work moves through it.</p>
+
+      <div class="meta-row">
+        <span><strong>Version</strong> 0.9</span>
+        <span><strong>Audience</strong> Branch users · Agents · Supervisors · Admins · Auditors</span>
+        <span><strong>Last updated</strong> December 2026</span>
+      </div>
+
+      <!-- ORIENTATION -->
+      <h2 id="overview">1 &nbsp; Overview</h2>
+      <p>This platform runs SUCCESS Bank's internal support: branch staff raise tickets, central agents resolve them, supervisors watch SLA, and auditors retain an immutable record of every action. It replaces email chains with a structured, searchable, SLA-tracked workflow.</p>
+
+      <div class="card callout-brand">
+        <h4>What it does differently</h4>
+        <ul>
+          <li><strong>AI-assisted triage</strong> — Claude or Groq summarise tickets and suggest next actions.</li>
+          <li><strong>SLA you can actually see</strong> — compliance, at-risk, breached, all broken down by priority.</li>
+          <li><strong>Immutable audit log</strong> — every status change, assignment, comment, and AI decision is recorded with actor, IP, and request ID.</li>
+          <li><strong>Email to ticket</strong> — inbound support mailbox messages become tickets automatically, deduped by RFC 2822 Message-ID.</li>
+          <li><strong>PII redaction</strong> — PAN, Aadhaar, card numbers, UPI handles, phone numbers are stripped before any LLM call.</li>
+        </ul>
+      </div>
+
+      <h2 id="roles">2 &nbsp; Roles &amp; access</h2>
+      <p>Server-side authorization is the source of truth. The UI only hides what the backend would refuse — never trust the UI alone.</p>
+
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill brand">Branch user</span></td>
+            <td>Create tickets · read &amp; comment on <em>own</em> tickets · reopen / close own tickets</td>
+            <td>See other reporters' tickets · post internal notes · see internal comments</td>
+          </tr>
+          <tr>
+            <td><span class="pill brass">Agent</span></td>
+            <td>See all tickets · transition status · comment (public + internal) · pause/resume SLA · request AI summary &amp; suggestions · take assignment</td>
+            <td>Assign tickets to other agents · manage users, branches, categories, SLA policies, escalation rules</td>
+          </tr>
+          <tr>
+            <td><span class="pill brass">Supervisor</span></td>
+            <td>Everything an agent can · assign tickets to any active staff member · manage escalation rules · list users &amp; branches</td>
+            <td>Create / deactivate users · manage roles &amp; permissions</td>
+          </tr>
+          <tr>
+            <td><span class="pill brass">Admin</span></td>
+            <td>Everything · user management · branch creation · category &amp; SLA policy management · escalation rule creation</td>
+            <td>Modify immutable audit logs</td>
+          </tr>
+          <tr>
+            <td><span class="pill neutral">Auditor</span></td>
+            <td>Read all tickets · read all audit entries · read escalation events</td>
+            <td>Create, update, assign, or delete anything</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="getting-started">3 &nbsp; Getting started</h2>
+
+      <h3>3.1 Log in</h3>
+      <ol class="steps">
+        <li>Open <code>http://localhost:5173</code> (dev) or your deployed frontend URL.</li>
+        <li>Enter your <strong>work email</strong> and <strong>password</strong>. Minimum password length is 8.</li>
+        <li>You land on the <strong>Dashboard</strong> with navigation on the left.</li>
+      </ol>
+
+      <h3>3.2 Demo accounts (dev only)</h3>
+      <p>If a demo seeder has been run, these accounts are available with the shared password <code>Password@123</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Email</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>admin@successbank.com</code></td><td>Admin</td></tr>
+          <tr><td><code>supervisor@successbank.com</code></td><td>Supervisor</td></tr>
+          <tr><td><code>auditor@successbank.com</code></td><td>Auditor</td></tr>
+          <tr><td><code>agent1@successbank.com</code> … <code>agent5@successbank.com</code></td><td>Agent (5 accounts)</td></tr>
+          <tr><td><code>branch1@successbank.com</code> … <code>branch4@successbank.com</code></td><td>Branch user (4 accounts)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="card callout-danger">
+        <h4>Never deploy demo passwords</h4>
+        <p>The demo seeder sets a known password on common emails. Do not run it in production. If it was run accidentally, reset every demo-named account's password immediately.</p>
+      </div>
+
+      <h3>3.3 Keyboard &amp; accessibility</h3>
+      <ul>
+        <li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through controls; focus ring is brass on <kbd>Tab</kbd>, invisible on mouse click.</li>
+        <li><kbd>Esc</kbd> closes the AI chat panel.</li>
+        <li>Theme toggle (bottom of the sidebar) switches between light and dark.</li>
+      </ul>
+
+      <!-- DAILY USE -->
+      <h2 id="dashboard">4 &nbsp; Dashboard</h2>
+      <p>Operational overview — refreshes every 30 seconds. All counts respect your role (branch users see only their own data).</p>
+
+      <table>
+        <thead>
+          <tr><th>Tile</th><th>What it shows</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open tickets</td><td>Not yet resolved. All priorities, all statuses except <code>resolved</code> / <code>closed</code>.</td></tr>
+          <tr><td>SLA breached</td><td>Open tickets whose resolution deadline has passed.</td></tr>
+          <tr><td>Resolved today</td><td>Tickets with a <code>resolved_at</code> timestamp since 00:00 local time.</td></tr>
+          <tr><td>Critical / high open</td><td>Priority filter on the open-ticket count.</td></tr>
+          <tr><td>Avg resolution hours</td><td>Mean of <code>resolved_at − created_at</code> over the last 30 days.</td></tr>
+          <tr><td>SLA health bar</td><td>On-time / at-risk / breached split across all tracked tickets.</td></tr>
+          <tr><td>Category distribution</td><td>Last-30-day ticket volume by banking category (fraud, KYC, payments, …).</td></tr>
+          <tr><td>Department load</td><td>Open tickets per department; sortable by backlog or breach count.</td></tr>
+          <tr><td>Recent tickets</td><td>Last 10 tickets you're authorised to see. Click a row to open its detail.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="tickets">5 &nbsp; Tickets</h2>
+
+      <h3>5.1 List &amp; filter</h3>
+      <p>The <strong>Tickets</strong> page shows a paginated list. URL params persist filters so you can bookmark views.</p>
+      <ul>
+        <li><strong>Search</strong>: title, ticket number, description — debounced, server-side.</li>
+        <li><strong>Status</strong>: 9 FSM states (see §5.3).</li>
+        <li><strong>Priority</strong>: critical / high / medium / low.</li>
+        <li><strong>My tickets</strong>: filters to those assigned to you.</li>
+        <li><strong>Clear filters</strong>: resets the URL and page 1.</li>
+      </ul>
+
+      <h3>5.2 Create a ticket</h3>
+      <ol class="steps">
+        <li>Click <strong>+ New Ticket</strong> top-right.</li>
+        <li>Fill title (required, ≤ 255 chars) and description.</li>
+        <li>Pick priority — default <em>medium</em>. Reserve <em>critical</em> for fraud, regulatory, or outage-class issues.</li>
+        <li><em>Optional</em>: click <strong>AI Assist</strong> to pre-fill category, department, sentiment, and risk from the title + description.</li>
+        <li>Accept or reject the AI suggestion. If accepted, the fields populate and you can still edit them.</li>
+        <li>Submit. The ticket is created with a sequential number (<code>TKT-NNNNNN</code>), status <code>new</code>, and an SLA deadline computed from priority + category.</li>
+      </ol>
+
+      <h3>5.3 Status lifecycle (FSM)</h3>
+      <table>
+        <thead>
+          <tr><th>State</th><th>Meaning</th><th>Who can transition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>new</code></td><td>Just created; not yet acknowledged.</td><td>Agent / supervisor / admin</td></tr>
+          <tr><td><code>acknowledged</code></td><td>An agent has seen it but not started work.</td><td>Agent</td></tr>
+          <tr><td><code>assigned</code></td><td>Owner is set. SLA response clock starts ticking.</td><td>Supervisor / admin</td></tr>
+          <tr><td><code>in_progress</code></td><td>Active work is happening.</td><td>Agent</td></tr>
+          <tr><td><code>on_hold</code></td><td>Paused waiting on third party (vendor, RBI, customer).</td><td>Agent (with reason)</td></tr>
+          <tr><td><code>escalated</code></td><td>Escalation event fired (SLA or trigger rule).</td><td>Auto, or manual by supervisor</td></tr>
+          <tr><td><code>resolved</code></td><td>Fix in place; reporter informed.</td><td>Agent</td></tr>
+          <tr><td><code>closed</code></td><td>Final. Reporter confirmed or auto-closed after cooldown.</td><td>Any authorised user</td></tr>
+          <tr><td><code>reopened</code></td><td>Reporter rejected the resolution; SLA resumes.</td><td>Branch user (own tickets) or agent</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.4 Assign</h3>
+      <p>Supervisors and admins see <strong>Assign</strong> on the ticket detail. Only active staff accounts (agent / supervisor / admin / auditor) are valid assignees. Branch users and deactivated accounts are rejected server-side.</p>
+
+      <h2 id="comments">6 &nbsp; Comments &amp; internal notes</h2>
+      <p>Two comment types:</p>
+      <ul>
+        <li><strong>Public</strong>: visible to the reporter. Use for status updates and questions back to the customer.</li>
+        <li><strong>Internal</strong>: visible to staff only. Use for triage findings, draft responses before approval, reasoning that doesn't belong in the customer-visible thread.</li>
+      </ul>
+      <div class="card callout-brass">
+        <h4>Agents: internal notes are visible to you even on unassigned tickets</h4>
+        <p>If you don't see your own internal note after posting, refresh the page — the comment list request passes <code>include_internal=true</code> for any agent / supervisor / admin session. Branch users will never see internal notes, regardless of session cookies.</p>
+      </div>
+
+      <h2 id="sla">7 &nbsp; SLA Monitor</h2>
+      <p>Compliance view. Default SLA matrix:</p>
+      <table>
+        <thead>
+          <tr><th>Priority</th><th>Response (min)</th><th>Resolution (min)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Critical</td><td>30</td><td>120 (2 h)</td></tr>
+          <tr><td>High</td><td>60</td><td>360 (6 h)</td></tr>
+          <tr><td>Medium</td><td>120</td><td>1440 (24 h)</td></tr>
+          <tr><td>Low</td><td>480</td><td>4320 (72 h)</td></tr>
+        </tbody>
+      </table>
+      <p>Admins can override per category through <strong>SLA policy</strong> records (seeded, editable via DB until the admin UI ships).</p>
+
+      <h2 id="escalations">8 &nbsp; Escalations</h2>
+      <p>The <strong>Escalations</strong> page has two tabs:</p>
+      <ul>
+        <li><strong>Event log</strong>: every escalation that fired, with trigger type, rule, target role, triggered-at timestamp, and resolution time.</li>
+        <li><strong>Rules</strong>: the configured matrix. Triggers are <code>sla_breach</code>, <code>high_risk</code>, <code>vip_customer</code>, <code>regulatory</code>, <code>manual</code>.</li>
+      </ul>
+
+      <h2 id="ai">9 &nbsp; AI Assistant</h2>
+
+      <h3>9.1 Chat widget</h3>
+      <p>Bottom-right floating panel. Ask free-form questions about ticketing, SOPs, categorisation, or draft responses. When a ticket page is open, the assistant automatically has that ticket's context.</p>
+
+      <h3>9.2 Per-ticket actions</h3>
+      <ul>
+        <li><strong>Generate Summary</strong>: produces a 2–3 sentence summary + sentiment + a 0–1 risk score. Saved to the ticket for subsequent views.</li>
+        <li><strong>Get Suggestions</strong>: returns 3–5 resolution steps and 2–3 next actions.</li>
+      </ul>
+
+      <h3>9.3 PII protection</h3>
+      <p>Every outgoing prompt is scrubbed before the HTTP call:</p>
+      <table>
+        <thead><tr><th>Type</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>PAN</td><td><code>ABCDE1234F</code> → <code>[REDACTED_PAN]</code></td></tr>
+          <tr><td>Aadhaar</td><td><code>1234 5678 9012</code> → <code>[REDACTED_AADHAAR]</code></td></tr>
+          <tr><td>Card number</td><td><code>4111 1111 1111 1111</code> → <code>[REDACTED_CARD]</code></td></tr>
+          <tr><td>IFSC</td><td><code>SBIN0001234</code> → <code>[REDACTED_IFSC]</code></td></tr>
+          <tr><td>UPI handle</td><td><code>user@ybl</code> → <code>[REDACTED_UPI]</code></td></tr>
+          <tr><td>Phone (+91 / 0 / bare)</td><td><code>+91 9876543210</code> → <code>[REDACTED_PHONE]</code></td></tr>
+          <tr><td>Email</td><td><code>jane@bank.com</code> → <code>[REDACTED_EMAIL]</code></td></tr>
+          <tr><td>Account (10–18 digits)</td><td><code>50100123456789</code> → <code>[REDACTED_ACCOUNT]</code></td></tr>
+          <tr><td>CVV (in context)</td><td><code>cvv 123</code> → <code>[REDACTED_CVV]</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>9.4 Rate limits</h3>
+      <ul>
+        <li>Chat: <strong>20 / minute per user</strong></li>
+        <li>Summarize / suggest / categorize: <strong>20 / minute per user</strong></li>
+        <li>Login: <strong>10 / minute per IP</strong></li>
+        <li>Ticket create: <strong>30 / minute per user</strong></li>
+        <li>Comment create: <strong>60 / minute per user</strong></li>
+      </ul>
+      <p>When a limit is hit you get <code>429 Too Many Requests</code> with <code>Retry-After</code> and <code>X-RateLimit-*</code> headers.</p>
+
+      <h2 id="audit">10 &nbsp; Audit log</h2>
+      <p>Admin / auditor only. Every mutation writes a row with <code>actor_id</code>, <code>actor_email</code>, <code>actor_role</code>, <code>ip_address</code>, <code>request_id</code>, <code>old_values</code>, <code>new_values</code>, and <code>metadata</code>. Append-only; no update or delete path exists in the API.</p>
+      <p>Filter by entity type, action, date range. Expand a row to see the field-level diff.</p>
+
+      <!-- ADMIN -->
+      <h2 id="admin-users">11 &nbsp; Users &amp; roles (admin)</h2>
+      <p>The <strong>Users</strong> page lists all accounts with search and role filter. Below the table, role cards show each role's full permission set.</p>
+      <p>User creation currently goes through API (<code>POST /auth/register</code>) or the seed script; a UI create form is on the backlog.</p>
+
+      <h2 id="admin-branches">12 &nbsp; Branches (admin)</h2>
+      <p>Create via <code>POST /api/v1/branches</code> with <code>code</code>, <code>name</code>, <code>region</code>, <code>ifsc</code>, optional contact fields. Codes must be unique and uppercase. The Branches page lists active and inactive branches with a search box.</p>
+
+      <h2 id="admin-seed">13 &nbsp; Demo data</h2>
+      <p>For dev, QA, and demos only:</p>
+      <pre><code>docker compose -f infra/docker-compose.yml exec backend \
+  python -m app.db.demo_seed</code></pre>
+      <p>Creates 10 branches, 12 users (password <code>Password@123</code>), 24 tickets spanning every status / priority / category, ~38 comments (mix of public and internal), 24 SLA tracking rows, 5 escalation rules, and 4 escalation events. Idempotent — safe to re-run.</p>
+
+      <h2 id="admin-ai">14 &nbsp; AI provider configuration</h2>
+      <p>Set in <code>backend/.env</code>:</p>
+      <pre><code># Default — Groq (free tier, OpenAI-compatible)
+AI_PROVIDER=groq
+AI_ENABLED=true
+GROQ_API_KEY=gsk_...
+GROQ_MODEL=llama-3.3-70b-versatile
+
+# Alternative — Anthropic
+# AI_PROVIDER=anthropic
+# ANTHROPIC_API_KEY=sk-ant-...
+# ANTHROPIC_MODEL=claude-sonnet-4-6</code></pre>
+      <p>Restart the backend after any <code>.env</code> change. If a key is missing the UI shows a precise <strong>AI_NOT_CONFIGURED</strong> error naming the exact variable to set.</p>
+
+      <!-- SOP -->
+      <h2 id="sop-create">15 &nbsp; SOP · Ticket lifecycle</h2>
+      <ol class="steps">
+        <li><strong>Branch user raises a ticket</strong> — title, description, priority. The system auto-categorises and sets an SLA.</li>
+        <li><strong>Agent acknowledges</strong> — transition <code>new</code> → <code>acknowledged</code>. First-response clock stops.</li>
+        <li><strong>Supervisor assigns</strong> — the agent closest to the domain (payments, fraud, KYC …) takes it. If auto-routing is enabled, the routing service picks one by workload.</li>
+        <li><strong>Agent investigates</strong> — transition to <code>in_progress</code>. Use <strong>AI Summarize</strong> and <strong>Get Suggestions</strong> if useful. Add internal notes as findings land.</li>
+        <li><strong>If waiting on external party</strong> — transition to <code>on_hold</code> and <strong>Pause SLA</strong> so the clock doesn't run.</li>
+        <li><strong>Resolve</strong> — post a public comment with the resolution. Transition to <code>resolved</code>.</li>
+        <li><strong>Close</strong> — reporter confirms (or 72 h auto-close). Transition to <code>closed</code>.</li>
+      </ol>
+
+      <h2 id="sop-sla">16 &nbsp; SOP · SLA pause &amp; resume</h2>
+      <p>Only pause for genuinely out-of-our-hands waits — vendor response, regulator query, customer document, pending approval from another branch.</p>
+      <ol class="steps">
+        <li>Open the ticket. Click <strong>Pause SLA</strong> (visible to agents+).</li>
+        <li>SLA deadlines are frozen; <code>sla_paused_at</code> is set.</li>
+        <li>When the blocker clears, click <strong>Resume SLA</strong>. Deadlines extend by the paused duration — not by wall-clock time.</li>
+        <li>Pause / resume events appear in the audit log with reason metadata.</li>
+      </ol>
+
+      <h2 id="sop-escalate">17 &nbsp; SOP · Escalation</h2>
+      <p>Auto-escalation fires when:</p>
+      <ul>
+        <li><strong>SLA breach</strong> — resolution deadline exceeded.</li>
+        <li><strong>High risk</strong> — AI risk score ≥ 0.7, or category is fraud + priority ≥ high.</li>
+        <li><strong>VIP customer</strong> — reporter flagged as VIP.</li>
+        <li><strong>Regulatory</strong> — category is <code>compliance</code> and priority is <code>critical</code>.</li>
+      </ul>
+      <p>Manual escalation: supervisor clicks <strong>Escalate</strong>, picks a reason, and the ticket transitions to <code>escalated</code>. An <code>EscalationEvent</code> row is created and the configured target role is notified.</p>
+
+      <h2 id="sop-reopen">18 &nbsp; SOP · Reopening a ticket</h2>
+      <ol class="steps">
+        <li>Branch user opens the <code>resolved</code> ticket.</li>
+        <li>Clicks <strong>Reopen</strong> and provides a reason in a public comment.</li>
+        <li>Ticket transitions to <code>reopened</code>, SLA resumes from the point it was <code>resolved</code>, and the assignee is notified.</li>
+        <li>Pattern: if a ticket is reopened more than twice, supervisor should review and either escalate or pull in a second agent.</li>
+      </ol>
+
+      <!-- REFERENCE -->
+      <h2 id="security">19 &nbsp; Security &amp; compliance</h2>
+      <ul>
+        <li><strong>Authentication</strong> — JWT access tokens, 15-minute TTL. Refresh tokens rotated on use; reuse of a revoked token triggers immediate session invalidation.</li>
+        <li><strong>Passwords</strong> — Argon2id. Minimum length 8 (frontend + backend).</li>
+        <li><strong>Rate limiting</strong> — Redis-backed, applied to every abuse-prone endpoint (auth, AI, ticket create, comment create).</li>
+        <li><strong>Authorization</strong> — server-side only. Branch users are scoped to their own tickets; agents assign only to active staff accounts.</li>
+        <li><strong>PII</strong> — redacted before every LLM call. Account numbers, PAN, Aadhaar, card numbers, UPI, phone, email, IFSC all become <code>[REDACTED_*]</code> markers.</li>
+        <li><strong>Audit</strong> — immutable append-only log, retained indefinitely. Actor, IP, request ID, and field-level diffs on every mutation.</li>
+        <li><strong>Transport</strong> — HTTPS terminator required in production (nginx / Traefik). <code>CORS_ORIGINS</code> must be set to the public frontend origin.</li>
+      </ul>
+
+      <h2 id="troubleshooting">20 &nbsp; Troubleshooting</h2>
+
+      <h3>Login fails with 422 "Request validation failed"</h3>
+      <p>Password is under 8 characters or the email is syntactically invalid. Reserved TLDs like <code>.local</code> are rejected — use <code>@yourbank.com</code> style addresses.</p>
+
+      <h3>Dashboard shows "Failed to load KPI data"</h3>
+      <p>Check the backend is reachable at <code>/api/v1/healthz</code>. Then check <code>docker compose logs backend</code> for the first ERROR line.</p>
+
+      <h3>AI Insights returns an error</h3>
+      <table>
+        <thead><tr><th>Error code</th><th>Meaning &amp; fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>AI_NOT_CONFIGURED</code> (503)</td><td>API key missing. Error message names the env var — set it and restart.</td></tr>
+          <tr><td><code>AI_UPSTREAM_ERROR</code> (502)</td><td>Groq / Anthropic returned non-2xx. Check backend logs for <code>ai_upstream_error</code>.</td></tr>
+          <tr><td><code>RATE_LIMITED</code> (429)</td><td>You hit 20/min. Wait the <code>Retry-After</code> seconds.</td></tr>
+          <tr><td><code>VALIDATION_ERROR</code> (422)</td><td><code>AI_ENABLED=false</code> on the backend.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Backend restart loop</h3>
+      <p>Usually a migration mismatch — the DB thinks it's at a revision the current code doesn't have. Check the first <code>alembic</code> error line in the logs. For dev, nuke the volume:</p>
+      <pre><code>docker compose -f infra/docker-compose.yml down -v
+docker compose -f infra/docker-compose.yml up -d</code></pre>
+
+      <h3>Frontend shows blank page</h3>
+      <p>Open DevTools → Console. Hard-refresh (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) to clear the cached bundle. Most common cause: stale auth token from a previous DB — clear <code>localStorage</code> for the frontend origin.</p>
+
+      <h2 id="faq">21 &nbsp; FAQ</h2>
+
+      <h4>Can I use GPT-4 / OpenAI instead of Groq or Anthropic?</h4>
+      <p>Yes. The provider dispatcher in <code>app/utils/ai_client.py</code> uses an OpenAI-compatible HTTP call for Groq; point <code>GROQ_BASE_URL</code> at any compatible endpoint (OpenAI, OpenRouter, local Ollama, vLLM). Only the base URL and model name need to change.</p>
+
+      <h4>Where are the demo accounts' passwords safe to hard-code?</h4>
+      <p>Only on an isolated dev / QA environment. Treat the demo seeder as toxic in staging and production.</p>
+
+      <h4>How does the audit trail stay immutable?</h4>
+      <p>No API endpoint accepts <code>PATCH</code> or <code>DELETE</code> on audit rows. The table has no update/delete path from application code. Only direct DB access by a DBA can alter it, and that access must be separately logged at the DB layer.</p>
+
+      <h4>Can branch users see each other's tickets?</h4>
+      <p>No. Every query that returns a ticket to a branch user filters on <code>reporter_id = current_user.id</code>, and the detail endpoint returns <code>403 FORBIDDEN</code> if the UUID path points to a ticket they don't own. Regression test <code>test_branch_user_cannot_view_another_users_ticket</code> locks this down.</p>
+
+      <h4>What happens if Redis is down?</h4>
+      <p>The rate limiter fails <em>open</em> — requests pass. The outage is logged (<code>rate_limit_redis_unavailable</code>) so monitoring surfaces it. Choosing availability over throttling: the limiter is a defence, not a kill switch.</p>
+
+      <footer>
+        SUCCESS Bank Internal Ticketing · SOP &amp; User Manual · v0.9 · Rendered <span id="rendered"></span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('rendered').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  </script>
+</body>
+</html>
